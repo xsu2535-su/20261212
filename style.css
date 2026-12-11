@@ -1,0 +1,260 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #23313d;
+  background: #f3f6f7;
+  line-height: 1.55;
+}
+
+.site-header {
+  color: #fff;
+  background: #1f3b57;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+
+.header-inner h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.header-inner p {
+  margin: 2px 0 0;
+  color: #dce8f1;
+  font-size: 0.94rem;
+}
+
+.difficulty-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.difficulty-control select {
+  min-height: 42px;
+  padding: 7px 34px 7px 12px;
+  border: 1px solid #c7d4df;
+  border-radius: 8px;
+  color: #23313d;
+  background: #fff;
+  font: inherit;
+}
+
+#app {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+}
+
+.status-message {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #254b31;
+  background: #e8f4e9;
+}
+
+.status-message[hidden] {
+  display: none;
+}
+
+.status-message.is-error {
+  color: #8d1c25;
+  background: #fff0f0;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e1e7eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(34 55 70 / 6%);
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  color: #1f3b57;
+  font-size: 1.15rem;
+}
+
+#h5p-area {
+  min-height: 540px;
+}
+
+#h5p-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#h5p-container iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+}
+
+#p5-area {
+  display: flex;
+  min-height: 540px;
+  flex-direction: column;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-heading h2 {
+  margin-bottom: 0;
+}
+
+#apple-count {
+  margin: 0;
+  color: #536a56;
+  font-weight: 700;
+}
+
+#tree-canvas {
+  flex: 1;
+  min-width: 0;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(#f7fbff, #f8f6e8);
+}
+
+#tree-canvas canvas {
+  display: block;
+  max-width: 100%;
+}
+
+#answers-area {
+  margin-top: 16px;
+}
+
+#answer-log {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty-log {
+  padding: 12px;
+  border-radius: 8px;
+  color: #5d6871;
+  background: #f4f7f8;
+}
+
+.answer-record {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e1e7eb;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.record-question {
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.record-details {
+  margin: 0;
+  color: #53616c;
+  font-size: 0.94rem;
+}
+
+.result-correct {
+  color: #24733b;
+}
+
+.result-incorrect {
+  color: #a52c32;
+}
+
+/* h5p-standalone loads this file inside its iframe through customCss. */
+html,
+body {
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .difficulty-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .difficulty-control select {
+    flex: 1;
+    max-width: 180px;
+  }
+
+  #app {
+    padding: 12px 10px 20px;
+  }
+
+  .activity-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  #h5p-area,
+  #p5-area {
+    min-height: 0;
+  }
+
+  #tree-canvas {
+    min-height: 360px;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
